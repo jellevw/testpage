@@ -1,0 +1,82 @@
+/* Shared "winter chalet" theme for index.html and house.html */
+:root {
+  --cream: #fbf7f0;
+  --paper: #ffffff;
+  --ink: #23302a;
+  --muted: #6b7a72;
+  --line: #ece4d6;
+  --forest: #1f4d3a;
+  --forest-2: #2f6b52;
+  --forest-light: #e6efe9;
+  --ember: #e07a3f;
+  --ember-light: #fcebdf;
+  --sky: #dcecf5;
+  --sky-ink: #1f5673;
+  --plum-light: #ece8f6;
+  --plum-ink: #4b3b8f;
+  --danger-light: #f9e1dd;
+  --danger-ink: #9b2c1f;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(35, 48, 42, 0.05), 0 8px 24px rgba(35, 48, 42, 0.07);
+  --shadow-hover: 0 2px 4px rgba(35, 48, 42, 0.06), 0 16px 36px rgba(35, 48, 42, 0.13);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* subtle snowflake pattern (inline SVG) */
+  --snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 72v20M80 82h20M83 75l14 14M97 75L83 89'/%3E%3Ccircle cx='96' cy='22' r='1.6'/%3E%3Ccircle cx='14' cy='96' r='1.6'/%3E%3Ccircle cx='62' cy='58' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+
+a { color: var(--forest); }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Hero band (both pages) ---------- */
+.hero-band {
+  background-color: var(--forest);
+  background-image: var(--snow), linear-gradient(160deg, #24573f 0%, #1a4232 100%);
+  color: #fff;
+  padding: 44px 0 72px;
+}
+
+.hero-band h1 { margin: 6px 0 10px; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.1; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 800;
+  color: #f6c9a8;
+}
+.hero-band p.lead { margin: 0; max-width: 640px; color: rgba(255,255,255,0.85); font-size: 1.05rem; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pill {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; font-weight: 700; font-size: 0.88rem; padding: 7px 14px; border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- Status stickers ---------- */
+.sticker {
+  display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+  background: var(--forest-light); color: var(--forest); box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.sticker.optie { background: var(--ember-light); color: #a24d1b; }
+.sticker.offerte { background: var(--sky); color: var(--sky-ink); }
+.sticker.niet-beschikbaar { background: var(--danger-light); color: var(--danger-ink); }
+
+/* ---------- Footer ---------- */
+.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 36px 20px 48px; }
+.site-footer .flake { color: var(--ember); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

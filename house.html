@@ -5,316 +5,276 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Accommodatie Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" referrerpolicy="no-referrer"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="style.css" />
   <style>
-    :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #182026;
-      --muted: #5c6b77;
-      --border: #e1e6eb;
-      --accent: #1d6f5f;
-      --accent-light: #e8f3f0;
+    /* ---------- Cover ---------- */
+    .cover {
+      position: relative; min-height: 380px; display: flex; align-items: flex-end;
+      color: #fff; padding: 28px 0 84px;
+      background-color: var(--forest);
+      background-image: var(--snow), linear-gradient(160deg, #24573f 0%, #1a4232 100%);
+      background-size: auto, cover; background-position: center;
     }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+    .cover.has-photo::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,35,28,0.35) 0%, rgba(20,35,28,0.15) 40%, rgba(20,35,28,0.85) 100%);
     }
-
-    .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
+    .cover > .container { position: relative; z-index: 1; width: 100%; }
     .back-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
+      position: absolute; z-index: 2; top: 20px; left: max(20px, calc((100% - 1180px) / 2 + 20px));
+      color: #fff; text-decoration: none; font-weight: 800; font-size: 0.9rem;
+      background: rgba(0,0,0,0.25); padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(4px);
     }
+    .back-link:hover { background: rgba(0,0,0,0.4); }
+    .cover h1 { margin: 10px 0 4px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .cover .region { font-weight: 700; color: rgba(255,255,255,0.9); }
 
-    .back-link:hover { text-decoration: underline; }
-
-    .hero {
-      margin-top: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
+    /* ---------- Summary card ---------- */
+    .summary {
+      position: relative; margin-top: -56px; background: var(--paper);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px;
     }
-
-    .hero-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
+    .summary-top { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: flex-start; }
+    .highlight {
+      flex: 1 1 480px; margin: 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; color: #33423a;
+      border-left: 4px solid var(--ember); padding-left: 16px;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 1.9rem;
-      letter-spacing: -0.02em;
-    }
-
-    .region {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-top: 4px;
-    }
-
     .cta-btn {
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      white-space: nowrap;
+      background: var(--ember); color: #fff; text-decoration: none; font-weight: 800;
+      padding: 12px 20px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px rgba(224,122,63,0.35);
     }
+    .cta-btn:hover { background: #cf6a30; }
 
-    .cta-btn:hover { opacity: 0.92; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 24px; }
+    .stat { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .stat-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .stat-value { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; margin-top: 2px; }
+    .stat-sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
 
-    .highlight-box {
-      margin-top: 20px;
-      background: var(--accent-light);
-      border-left: 4px solid var(--accent);
-      padding: 16px 18px;
-      border-radius: 8px;
-      font-size: 1.02rem;
-    }
+    /* ---------- Sections ---------- */
+    .section { margin-top: 28px; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; }
+    .section h2 { margin: 0 0 14px; font-size: 1.45rem; }
+    .section h2 .emoji { font-family: var(--sans); }
+    .section p { margin: 0 0 10px; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .stat-card {
-      background: #fafbfc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .stat-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .section {
-      margin-top: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 28px;
-    }
-
-    .section h2 {
-      margin: 0 0 12px 0;
-      font-size: 1.2rem;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .gallery-grid img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .gallery-grid img:hover { transform: scale(1.015); }
-
-    .empty-photos {
-      background: #fafbfc;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .activity-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px 0; }
-    .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    /* activities */
+    .activity-note { color: var(--muted); font-size: 0.88rem; margin: -6px 0 14px !important; }
+    .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
     .activity-list li {
       display: flex; gap: 12px; align-items: flex-start;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fafbfc;
+      padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream);
     }
-    .activity-tag {
-      flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; margin-top: 2px;
-      background: var(--accent-light); color: var(--accent);
+    .activity-icon {
+      flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem;
+      background: var(--forest-light);
     }
-    .activity-tag.binnen { background: #e0e7ff; color: #3730a3; }
-    .activity-tag.winter { background: #e0f2fe; color: #075985; }
-    .activity-name { font-weight: 600; color: var(--text); text-decoration: none; }
-    a.activity-name:hover { text-decoration: underline; color: var(--accent); }
-    .activity-meta { color: var(--muted); font-size: 0.85rem; }
-    .activity-desc { font-size: 0.92rem; }
+    .activity-icon.binnen { background: var(--plum-light); }
+    .activity-icon.winter { background: var(--sky); }
+    .activity-name { font-weight: 800; color: var(--ink); text-decoration: none; }
+    a.activity-name:hover { color: var(--forest); text-decoration: underline; }
+    .activity-meta { display: block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1px 0 3px; }
+    .activity-desc { font-size: 0.9rem; color: #46544c; }
 
+    /* gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .gallery button {
+      padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; overflow: hidden;
+      aspect-ratio: 4 / 3; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .gallery button:hover img { transform: scale(1.05); }
+    .gallery button.plan { background: #fff; border: 1px solid var(--line); }
+    .gallery button.plan img { object-fit: contain; padding: 8px; }
+    .empty-photos {
+      border: 2px dashed var(--line); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted);
+    }
+
+    /* lightbox */
     .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.85);
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 24px;
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(14, 22, 18, 0.94); align-items: center; justify-content: center;
     }
-
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 88vh;
-      border-radius: 8px;
+    .lightbox img { max-width: 92vw; max-height: 84vh; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); user-select: none; }
+    .lb-btn {
+      position: absolute; border: 0; cursor: pointer; color: #fff; font-size: 1.6rem; line-height: 1;
+      width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,0.14);
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.28); }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-close { right: 16px; top: 16px; font-size: 1.3rem; }
+    .lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.75); font-weight: 700; font-size: 0.9rem; }
+
+    @media (max-width: 560px) {
+      .cover { min-height: 300px; padding-bottom: 76px; }
+      .summary, .section { padding: 20px; }
+      .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
     }
   </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="container">
-    <a class="back-link" href="index.html">← Terug naar het overzicht</a>
-  </div>
-</div>
+<header class="cover" id="cover">
+  <a class="back-link" href="index.html">← Alle verblijven</a>
+  <div class="container" id="cover-content"></div>
+</header>
 
 <main class="container" id="detail-root"></main>
 
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+<footer class="site-footer"><span class="flake">❄</span> <a href="index.html">Terug naar alle verblijven</a></footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
   <img id="lightbox-img" src="" alt="Vergrote foto" />
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Sluiten">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Vorige foto">‹</button>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Volgende foto">›</button>
+  <div class="lb-count" id="lb-count"></div>
 </div>
 
 <script src="data.js"></script>
 <script>
   const params = new URLSearchParams(window.location.search);
-  const houseId = params.get("id");
-  const house = HOUSES.find(h => h.id === houseId);
+  const house = HOUSES.find(h => h.id === params.get("id"));
   const root = document.getElementById("detail-root");
+  const cover = document.getElementById("cover");
+  const coverContent = document.getElementById("cover-content");
 
-  function formatEuro(val) {
+  function formatEuro(val, digits = 2) {
     if (val === null || val === undefined) return "Nog onbekend";
-    return new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" }).format(val);
+    return new Intl.NumberFormat("nl-BE", {
+      style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits
+    }).format(val);
   }
 
+  const ICONS = { binnen: "🏠", buiten: "🌲", winter: "⛸️" };
+
   if (!house) {
-    root.innerHTML = `<div class="hero"><h1>Accommodatie niet gevonden</h1><p><a href="index.html">Ga terug naar het overzicht</a></p></div>`;
+    coverContent.innerHTML = `<h1>Verblijf niet gevonden</h1>`;
   } else {
     document.title = `${house.name} • Nieuwjaar 2027–2028`;
+    const images = house.images || [];
+    const firstPhoto = images.find(f => !/plattegrond/i.test(f));
 
-    const galleryHtml = (house.images && house.images.length > 0)
-      ? `<div class="gallery-grid">
-          ${house.images.map(file => `
-            <img src="images/${house.folder}/${file}" alt="${house.name}" loading="lazy"
-                 onclick="document.getElementById('lightbox-img').src=this.src; document.getElementById('lightbox').classList.add('open');" />
-          `).join("")}
-        </div>`
-      : `<div class="empty-photos">
-          Nog geen foto's geüpload voor deze locatie.<br />
-          <small>Voeg afbeeldingen toe aan <code>images/${house.folder}/</code> en zet de bestandsnamen in <code>data.js</code>, of bekijk de foto's via de originele website.</small>
-        </div>`;
+    if (firstPhoto) {
+      cover.classList.add("has-photo");
+      cover.style.backgroundImage = `url("images/${house.folder}/${firstPhoto}")`;
+      cover.style.backgroundSize = "cover";
+    }
+
+    coverContent.innerHTML = `
+      ${house.badge ? `<span class="sticker ${house.status}">${house.badge}</span>` : ""}
+      <h1>${house.name}</h1>
+      <div class="region">📍 ${house.regio || "Regio onbekend"}</div>
+    `;
 
     const activities = house.omgeving || [];
     const activitiesHtml = activities.length === 0 ? "" : `
-      <div class="section">
-        <h2>Omgeving &amp; activiteiten</h2>
+      <section class="section">
+        <h2><span class="emoji">🎈</span> Omgeving &amp; activiteiten</h2>
         <p class="activity-note">Voor kinderen tot 7 jaar, binnen ca. 30 min rijden. Check de openingsuren rond Nieuwjaar.</p>
         <ul class="activity-list">
           ${activities.map(a => `
             <li>
-              <span class="activity-tag ${a.type}">${a.type}</span>
+              <span class="activity-icon ${a.type}">${ICONS[a.type] || "✦"}</span>
               <div>
                 ${a.link
                   ? `<a class="activity-name" href="${a.link}" target="_blank" rel="noopener">${a.naam} ↗</a>`
                   : `<span class="activity-name">${a.naam}</span>`}
-                <span class="activity-meta"> · ${a.min ? a.min + " min rijden" : "op het terrein"}</span>
+                <span class="activity-meta">${a.type} · ${a.min ? a.min + " min rijden" : "op het terrein"}</span>
                 <div class="activity-desc">${a.wat}</div>
               </div>
             </li>`).join("")}
         </ul>
-      </div>`;
+      </section>`;
+
+    const galleryHtml = images.length > 0
+      ? `<div class="gallery">
+          ${images.map((file, i) => `
+            <button type="button" data-index="${i}" class="${/plattegrond/i.test(file) ? "plan" : ""}"
+                    aria-label="Foto ${i + 1} vergroten">
+              <img src="images/${house.folder}/${file}" alt="${house.name}, foto ${i + 1}" loading="lazy" />
+            </button>`).join("")}
+        </div>`
+      : `<div class="empty-photos">❄ Nog geen foto's voor deze locatie. Bekijk ze via de originele website.</div>`;
 
     root.innerHTML = `
-      <div class="hero">
-        <div class="hero-header">
-          <div>
-            <h1>${house.name}</h1>
-            <div class="region">📍 ${house.regio || "Regio onbekend"}</div>
-          </div>
-          <a class="cta-btn" href="${house.link}" target="_blank" rel="noopener">Bekijk originele website ↗</a>
+      <div class="summary">
+        <div class="summary-top">
+          <p class="highlight">${house.highlights || house.extraatjes || ""}</p>
+          <a class="cta-btn" href="${house.link}" target="_blank" rel="noopener">Originele website ↗</a>
         </div>
-
-        <div class="highlight-box">
-          ${house.highlights || house.extraatjes}
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Vanaf Leuven</div>
-            <div class="stat-value">${house.rijduur || "-"}</div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">🚗 Vanaf Leuven</div>
+            <div class="stat-value">${house.rijduur || "–"}</div>
             <div class="stat-sub">${house.afstandKm ? house.afstandKm + " km rijden" : ""}</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Slaapplaatsen</div>
-            <div class="stat-value">${house.kamers ? house.kamers + " kamers" : "-"}</div>
+          <div class="stat">
+            <div class="stat-label">🛏️ Slaapplaatsen</div>
+            <div class="stat-value">${house.kamers ? house.kamers + " kamers" : "–"}</div>
             <div class="stat-sub">${house.bedden ? house.bedden + " bedden" : "Aantal bedden n.t.b."}</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Totaalprijs (4 nachten)</div>
+          <div class="stat">
+            <div class="stat-label">💶 Totaal (4 nachten)</div>
             <div class="stat-value">${formatEuro(house.prijsTotaal)}</div>
             <div class="stat-sub">${house.prijsPerEenheidNacht ? formatEuro(house.prijsPerEenheidNacht) + " / eenheid / nacht" : "Offerte aangevraagd"}</div>
           </div>
         </div>
       </div>
 
-      <div class="section">
-        <h2>Extraatjes &amp; Aandachtspunten</h2>
-        <p><strong>Troeven:</strong> ${house.extraatjes || "-"}</p>
-        <p><strong>Praktisch / Opmerkingen:</strong> ${house.opmerkingen || "Geen bijzondere opmerkingen."}</p>
-      </div>
+      <section class="section">
+        <h2><span class="emoji">✨</span> Troeven &amp; aandachtspunten</h2>
+        <p><strong>Troeven:</strong> ${house.extraatjes || "–"}</p>
+        <p><strong>Praktisch:</strong> ${house.opmerkingen || "Geen bijzondere opmerkingen."}</p>
+      </section>
 
       ${activitiesHtml}
 
-      <div class="section">
-        <h2>Foto's &amp; Plattegrond</h2>
+      <section class="section">
+        <h2><span class="emoji">📸</span> Foto's &amp; plattegrond</h2>
         ${galleryHtml}
-      </div>
+      </section>
     `;
+
+    /* ---------- Lightbox with arrows, keyboard and swipe ---------- */
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCount = document.getElementById("lb-count");
+    let current = 0;
+
+    function show(i) {
+      current = (i + images.length) % images.length;
+      lbImg.src = `images/${house.folder}/${images[current]}`;
+      lbCount.textContent = `${current + 1} / ${images.length}`;
+    }
+    function open(i) { show(i); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); }
+    function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); }
+
+    root.querySelectorAll(".gallery button").forEach(btn =>
+      btn.addEventListener("click", () => open(Number(btn.dataset.index))));
+    document.getElementById("lb-prev").addEventListener("click", e => { e.stopPropagation(); show(current - 1); });
+    document.getElementById("lb-next").addEventListener("click", e => { e.stopPropagation(); show(current + 1); });
+    document.getElementById("lb-close").addEventListener("click", close);
+    lb.addEventListener("click", e => { if (e.target === lb) close(); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+    let touchX = null;
+    lb.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
   }
 </script>
 </body>
