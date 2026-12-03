@@ -10,6 +10,7 @@ Requires Pillow:             pip install Pillow
   (natural sort: 2.jpg before 10.jpg). Warns about folders without a house
   and houses without a folder.
 """
+import io
 import re
 import sys
 from pathlib import Path
@@ -20,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "images"
 DATA_JS = ROOT / "data.js"
 
-MAX_SIDE = 1600          # px, long side
-JPEG_QUALITY = 80
+MAX_SIDE = 1280          # px, long side
+JPEG_QUALITY = 78
 REENCODE_ABOVE = 200_000  # bytes: re-encode JPEGs heavier than this
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -31,22 +32,31 @@ def natural_key(name):
 
 
 def optimise(path):
+    """Shrink/clean one image in place. Returns (before, after) bytes, or None if untouched."""
     before = path.stat().st_size
+    out_fmt = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}[path.suffix.lower()]
     with Image.open(path) as im:
+        wrong_type = im.format != out_fmt      # e.g. a WebP saved as .jpg
         has_exif = bool(im.info.get("exif"))
         too_big = max(im.size) > MAX_SIDE
-        is_jpeg = im.format == "JPEG"
-        if not (too_big or has_exif or (is_jpeg and before > REENCODE_ABOVE)):
+        heavy = out_fmt == "JPEG" and before > REENCODE_ABOVE
+        if not (too_big or has_exif or wrong_type or heavy):
             return None
         im = ImageOps.exif_transpose(im)  # keep orientation once EXIF is gone
         if too_big:
             im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-        if is_jpeg:
-            im.convert("RGB").save(path, "JPEG", quality=JPEG_QUALITY,
+        buf = io.BytesIO()
+        if out_fmt == "JPEG":
+            im.convert("RGB").save(buf, "JPEG", quality=JPEG_QUALITY,
                                    optimize=True, progressive=True)
         else:
-            im.save(path, optimize=True)
-    return before, path.stat().st_size
+            im.save(buf, out_fmt, optimize=True)
+    data = buf.getvalue()
+    must_write = too_big or has_exif or wrong_type
+    if not must_write and len(data) > before * 0.9:
+        return None  # saving <10%: keep the original rather than lose quality
+    path.write_bytes(data)
+    return before, len(data)
 
 
 def main():

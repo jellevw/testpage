@@ -222,7 +222,7 @@
     const galleryHtml = (house.images && house.images.length > 0)
       ? `<div class="gallery-grid">
           ${house.images.map(file => `
-            <img src="images/${house.folder}/${file}" alt="${house.name}"
+            <img src="images/${house.folder}/${file}" alt="${house.name}" loading="lazy"
                  onclick="document.getElementById('lightbox-img').src=this.src; document.getElementById('lightbox').classList.add('open');" />
           `).join("")}
         </div>`

@@ -23,7 +23,7 @@ const HOUSES = [
     highlights: "Op slechts 1u10 rijden van Leuven biedt deze groepsaccommodatie 9 slaapkamers met elk een eigen badkamer, een gezellige bar en een overdekt terras. Het subtropische zwemparadijs van Landal Het Vennenbos ligt op 800 meter wandelen.",
     opmerkingen: "All-in prijs (incl. bedlinnen, handdoeken, energie & verplichte eindschoonmaak). Indeling: 5x 2-persoonskamer op de begane grond en 1x 4p, 2x 5p en 1x 6p op de 1e verdieping. Geen kinderbedjes aanwezig (wel 2 kinderstoelen).",
     link: "https://www.degaffel.nl/t-gaffeltje/",
-    images: []
+    images: ["01.jpg", "02.jpg", "03.jpg"]
   },
   {
     id: "fries-en-fruitig",
@@ -43,7 +43,7 @@ const HOUSES = [
     highlights: "Sfeervolle Friese boerderij direct aan het water met eigen haven, grote feestzaal met bar en geluidsinstallatie, lounge en een ruim terras op het zuiden. Inclusief zelfstandig 4-persoonsappartement (Appel) en eigen wastafel op elke kamer.",
     opmerkingen: "Optie geldig t/m zaterdag 5 dec 2026. All-in offerte (€4.500 incl. eindschoonmaak en toeristenbelasting). Zelf hoeslaken, kussensloop en dekbed/slaapzak meenemen (of linnenpakket à €17,50 p.p.). 2 babybedjes (€10/stuk) en 2 kinderstoelen beschikbaar. Geen bierglazen aanwezig.",
     link: "https://www.friesenfruitig.com/groepsaccommodaties/nijhuizum",
-    images: []
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "plattegrond-1-begane-grond.jpg", "plattegrond-2-eerste-verdieping.jpg"]
   },
   {
     id: "rocher-de-sy",
@@ -63,7 +63,7 @@ const HOUSES = [
     highlights: "Groot groepsverblijf in het hart van de Ardennen op anderhalf uur rijden van Leuven, met maar liefst 14 kamers en een eigen après-ski kelder voor de avonduren.",
     opmerkingen: "Zeer scherpe prijs per nacht en veel slaapkamers.",
     link: "https://www.fun-adventure.be/groepsverblijf-rochers-de-sy",
-    images: []
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"]
   },
   {
     id: "gites-de-la-semois",
@@ -83,7 +83,7 @@ const HOUSES = [
     highlights: "Karaktervolle groepsgîte in de Semois-vallei met 11 slaapkamers en 35 bedden, ideaal voor wandelingen in de Ardennen.",
     opmerkingen: "",
     link: "https://www.gitesemois.com/le-g%C3%AEte",
-    images: []
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"]
   },
   {
     id: "peelvenhoeve",
@@ -94,16 +94,16 @@ const HOUSES = [
     rijduur: "1u35",
     rijduurMin: 95,
     kamers: 13,
-    bedden: null,
-    prijsTotaal: 4620.00,
-    prijsPerEenheidNacht: 56.34,
+    bedden: 29,
+    prijsTotaal: 4881.00,
+    prijsPerEenheidNacht: 59.52,
     status: "beschikbaar",
-    badge: "Brabant",
-    extraatjes: "13 slaapkamers, uw paard kan ook mee op vakantie",
-    highlights: "Ruime groepsaccommodatie in Noord-Brabant op 1u35 van Leuven met 13 slaapkamers en landelijke ligging.",
-    opmerkingen: "Aantal bedden nog te bevestigen.",
-    link: "http://www.peelvenhoeve.nl/",
-    images: []
+    badge: "Vertrek pas om 17u",
+    extraatjes: "Alle 13 slaapkamers gelijkvloers, parking voor 40 personen, uw paard kan ook mee op vakantie",
+    highlights: "Ruime groepsaccommodatie in Noord-Brabant op 1u35 van Leuven, met 13 slaapkamers die allemaal op de begane grond liggen en een landelijke ligging. Aankomst wo 29/12 om 17u en vertrek pas zo 2/1 om 17u.",
+    opmerkingen: "Prijsopbouw: huur € 3.800 (vaste prijs t/m 29 personen; elke persoon extra t/m 40 pers. + € 125) + schoonmaak € 320 + energie € 125/nacht (4 x = € 500) + toeristenbelasting ca. € 261 (€ 2,25 p.p.p.n. x 29 pers. x 4 nachten; tarief 2026, het tarief voor 2027 wordt eind dit jaar beslist). Borg € 300 (binnen 2 weken terug). Bedlinnen optioneel € 12 p.p.; geen handdoekenverhuur. Indeling: 29 bedden gelijkvloers, 10 kamers x 2 bedden en 3 kamers x 3 bedden. We zijn met precies 29. 2 kinderstoelen en 1 campingbedje aanwezig (voor 3 baby's: 2 bedjes zelf meebrengen). Annulering volgens Recron-voorwaarden, artikel 6.",
+    link: "https://www.peelvenhoeve.nl/groepsaccommodatie-brabant/peelzicht/",
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"]
   },
   {
     id: "de-rozenhof",
@@ -143,7 +143,7 @@ const HOUSES = [
     highlights: "Vrijstaand groepsverblijf voor 28 personen direct aan Nationaal Park Drents-Friese Wold (3 slaapkamers beneden, 7 boven), met ruime eigen parkeergelegenheid.",
     opmerkingen: "Totaalprijs €5.909,25 is incl. lakenpakket (€317,25), schoonmaak (€275) en toeristenbelasting (€117). Geen sauna/zwembad. Handdoeken (€6,90/set), keukendoeken (€5,90/set) en babylakenset (€11,75) optioneel.",
     link: "https://www.boscampingappelscha.nl/plattegrond-de-specht",
-    images: []
+    images: ["01.jpg", "02.jpg"]
   },
   {
     id: "het-voorhuys",
@@ -163,7 +163,7 @@ const HOUSES = [
     highlights: "Prachtige accommodatie op slechts 1u10 van Leuven met een ruime zaal, eigen bar, professionele keuken, overdekt terras en 14 slaapkamers met elk een eigen badkamer.",
     opmerkingen: "Offerte aangevraagd bij Mayke. 4 kamers op de begane grond (aangepast voor mindervaliden). 35 parkeerplaatsen gedeeld met 2 naastgelegen accommodaties. Schuin tegenover subtropisch zwemparadijs Het Vennenbos.",
     link: "https://www.hotel-landduin.nl",
-    images: []
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "plattegrond-1-begane-grond.jpg", "plattegrond-2-eerste-verdieping.jpg"]
   },
   {
     id: "oudenhof",
@@ -177,11 +177,11 @@ const HOUSES = [
     bedden: 30,
     prijsTotaal: 4937.20,
     prijsPerEenheidNacht: 60.21,
-    status: "offerte",
-    badge: "Data af te stemmen",
+    status: "beschikbaar",
+    badge: "Prijs bevestigd",
     extraatjes: "11x eigen badkamer, grote speelkamer, speeltuin met voetbalveld, rolstoeltoegankelijke kamer, restaurant 'Moeder de Gans' op loopafstand",
     highlights: "Moderne groepsaccommodatie voor 30 personen in het glooiende Voerstreek-landschap, met 11 slaapkamers die elk een eigen douche, toilet en wastafel hebben. Grote leefruimte met lange eettafels en panoramaramen, een speelkamer op zolder en buiten een speelweide met klimtoestel, schommels, glijbaan, zandbak en voetbalveld.",
-    opmerkingen: "Prijs volgens brochure 2027: pakket 'Oud & Nieuw weekend' (do 30 dec t/m ma 3 jan) € 4.595 + verblijfstoeslag € 2,95 p.p.p.d. (29 pers. x 4 nachten = € 342,20). Dat pakket valt een dag later dan onze data (wo 29 dec t/m zo 2 jan): navragen of het kan schuiven. Week Oud & Nieuw (ma 27 dec t/m ma 3 jan) kost € 4.995. Waarborg € 400. Indeling: BG 1x 2p (rolstoeltoegankelijk) + 1x 3p; 1e verdieping 3x 2p, 3x 3p, 1x 4p; 2e verdieping 2x 3p + speelkamer. Alle bedden zijn eenpersoons boxsprings (0,80 x 2,00). Max. 30 pers. en we zijn met 29. Kinderstoel en campingbedje gratis op aanvraag (aantal navragen voor 3 baby's). Zelf bedlinnen, handdoeken, keukendoeken, wc-papier en vaatwastabletten meebrengen, of huren: bedlinnen € 13, bedlinnen + 2 handdoeken € 16, keukenpakket € 7.",
+    opmerkingen: "Bevestigde prijs voor onze data (wo 29 dec t/m zo 2 jan): € 4.595 huur + verblijfstoeslag € 2,95 p.p.p.d. (29 pers. x 4 nachten = € 342,20). Waarborg € 400. Indeling: BG 1x 2p (rolstoeltoegankelijk) + 1x 3p; 1e verdieping 3x 2p, 3x 3p, 1x 4p; 2e verdieping 2x 3p + speelkamer. Alle bedden zijn eenpersoons boxsprings (0,80 x 2,00). Max. 30 pers. en we zijn met 29. Kinderstoel en campingbedje gratis op aanvraag (aantal navragen voor 3 baby's). Zelf bedlinnen, handdoeken, keukendoeken, wc-papier en vaatwastabletten meebrengen, of huren: bedlinnen € 13, bedlinnen + 2 handdoeken € 16, keukenpakket € 7.",
     link: "https://www.ulvend.eu",
     images: ["01.jpeg", "02.jpeg", "03.jpeg", "04.jpeg", "05.jpeg", "06.jpeg", "07.jpeg", "08.jpeg", "09.jpeg", "10.jpeg", "11.jpeg", "12.jpeg", "13.jpeg", "plattegrond-1-begane-grond.png", "plattegrond-2-eerste-verdieping.png", "plattegrond-3-tweede-verdieping.png"]
   },
