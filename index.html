@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nieuwjaar 2027–2028 • Verblijven Overzicht</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #182026;
+      --muted: #5c6b77;
+      --border: #e1e6eb;
+      --accent: #1d6f5f;
+      --accent-light: #e8f3f0;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #991b1b;
+      --danger-bg: #fee2e2;
+      --info: #1e40af;
+      --info-bg: #dbeafe;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 16px;
+    }
+
+    .sort-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-group span {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    button.sort-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    button.sort-btn:hover { border-color: var(--accent); }
+    button.sort-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 940px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #fafbfc;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcfb; }
+    tr.unavailable { opacity: 0.55; }
+
+    .house-link {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .house-link:hover { text-decoration: underline; }
+
+    .sub-region {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .badge.optie { background: var(--warn-bg); color: var(--warn); }
+    .badge.offerte { background: var(--info-bg); color: var(--info); }
+    .badge.niet-beschikbaar { background: var(--danger-bg); color: var(--danger); }
+
+    .price-main { font-weight: 700; white-space: nowrap; }
+    .price-sub { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+    .perks { max-width: 280px; font-size: 0.88rem; }
+
+    .ext-link {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .ext-link:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 28px 0 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Oud &amp; Nieuw 2027–2028 • Groepsaccommodaties</h1>
+    <div class="meta-pills" id="group-pills"></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="controls">
+    <div class="sort-group">
+      <span>Sorteer op:</span>
+      <button class="sort-btn active" data-sort="default">Aanbevolen</button>
+      <button class="sort-btn" data-sort="price">Laagste prijs</button>
+      <button class="sort-btn" data-sort="drive">Kortste rijduur</button>
+      <button class="sort-btn" data-sort="rooms">Meeste kamers</button>
+    </div>
+
+    <label class="toggle-label">
+      <input type="checkbox" id="hide-unavailable" checked />
+      Verberg niet-beschikbare opties (Gouvy)
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Accommodatie &amp; Regio</th>
+          <th>Afstand / Rijduur</th>
+          <th>Kamers &amp; Bedden</th>
+          <th>Prijs (4 nachten)</th>
+          <th>Extraatjes</th>
+          <th>Acties</th>
+        </tr>
+      </thead>
+      <tbody id="houses-tbody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    Klik op de naam van een accommodatie om de detailpagina (foto's, highlights &amp; aandachtspunten) in een nieuw tabblad te openen.
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+  const pillsEl = document.getElementById("group-pills");
+  pillsEl.innerHTML = `
+    <span class="pill">📅 ${GROUP_INFO.period}</span>
+    <span class="pill">👨‍👩‍👧‍👦 ${GROUP_INFO.composition}</span>
+    <span class="pill">🚗 Vertrek vanuit ${GROUP_INFO.departure}</span>
+  `;
+
+  let currentSort = "default";
+  const tbody = document.getElementById("houses-tbody");
+  const hideUnavailableCheckbox = document.getElementById("hide-unavailable");
+
+  function formatEuro(val) {
+    if (val === null || val === undefined) return "Nog onbekend";
+    return new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" }).format(val);
+  }
+
+  function renderTable() {
+    let list = [...HOUSES];
+
+    if (hideUnavailableCheckbox.checked) {
+      list = list.filter(h => h.status !== "niet-beschikbaar");
+    }
+
+    if (currentSort === "price") {
+      list.sort((a, b) => (a.prijsTotaal ?? 999999) - (b.prijsTotaal ?? 999999));
+    } else if (currentSort === "drive") {
+      list.sort((a, b) => (a.rijduurMin ?? 999) - (b.rijduurMin ?? 999));
+    } else if (currentSort === "rooms") {
+      list.sort((a, b) => (b.kamers ?? 0) - (a.kamers ?? 0));
+    }
+
+    tbody.innerHTML = list.map(house => {
+      const isUnavailable = house.status === "niet-beschikbaar";
+      const priceMain = formatEuro(house.prijsTotaal);
+      const priceSub = house.prijsPerEenheidNacht
+        ? `${formatEuro(house.prijsPerEenheidNacht)} / eenheid / nacht`
+        : "Offerte in aanvraag";
+
+      const bedsText = house.bedden ? `${house.bedden} bedden` : "bedden n.t.b.";
+
+      return `
+        <tr class="${isUnavailable ? "unavailable" : ""}">
+          <td>
+            <a class="house-link" href="house.html?id=${encodeURIComponent(house.id)}" target="_blank" rel="noopener">
+              ${house.name} ↗
+            </a>
+            <span class="sub-region">${house.regio || "Regio n.t.b."}</span>
+            ${house.badge ? `<span class="badge ${house.status}">${house.badge}</span>` : ""}
+          </td>
+          <td>
+            <strong>${house.rijduur || "-"}</strong><br />
+            <span class="price-sub">${house.afstandKm ? house.afstandKm + " km" : ""}</span>
+          </td>
+          <td>
+            <strong>${house.kamers ? house.kamers + " kamers" : "-"}</strong><br />
+            <span class="price-sub">${bedsText}</span>
+          </td>
+          <td>
+            <div class="price-main">${priceMain}</div>
+            <div class="price-sub">${priceSub}</div>
+          </td>
+          <td class="perks">${house.extraatjes || "-"}</td>
+          <td>
+            <a class="ext-link" href="${house.link}" target="_blank" rel="noopener">Website ↗</a>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  document.querySelectorAll(".sort-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".sort-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSort = btn.dataset.sort;
+      renderTable();
+    });
+  });
+
+  hideUnavailableCheckbox.addEventListener("change", renderTable);
+  renderTable();
+</script>
+</body>
+</html>

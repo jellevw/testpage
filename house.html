@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accommodatie Details</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #182026;
+      --muted: #5c6b77;
+      --border: #e1e6eb;
+      --accent: #1d6f5f;
+      --accent-light: #e8f3f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .hero {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .region {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .cta-btn {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover { opacity: 0.92; }
+
+    .highlight-box {
+      margin-top: 20px;
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 8px;
+      font-size: 1.02rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+
+    .section h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .gallery-grid img:hover { transform: scale(1.015); }
+
+    .empty-photos {
+      background: #fafbfc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <a class="back-link" href="index.html">← Terug naar het overzicht</a>
+  </div>
+</div>
+
+<main class="container" id="detail-root"></main>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Vergrote foto" />
+</div>
+
+<script src="data.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const houseId = params.get("id");
+  const house = HOUSES.find(h => h.id === houseId);
+  const root = document.getElementById("detail-root");
+
+  function formatEuro(val) {
+    if (val === null || val === undefined) return "Nog onbekend";
+    return new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR" }).format(val);
+  }
+
+  if (!house) {
+    root.innerHTML = `<div class="hero"><h1>Accommodatie niet gevonden</h1><p><a href="index.html">Ga terug naar het overzicht</a></p></div>`;
+  } else {
+    document.title = `${house.name} • Nieuwjaar 2027–2028`;
+
+    const galleryHtml = (house.images && house.images.length > 0)
+      ? `<div class="gallery-grid">
+          ${house.images.map(file => `
+            <img src="images/${house.folder}/${file}" alt="${house.name}"
+                 onclick="document.getElementById('lightbox-img').src=this.src; document.getElementById('lightbox').classList.add('open');" />
+          `).join("")}
+        </div>`
+      : `<div class="empty-photos">
+          Nog geen foto's geüpload voor deze locatie.<br />
+          <small>Voeg afbeeldingen toe aan <code>images/${house.folder}/</code> en zet de bestandsnamen in <code>data.js</code>, of bekijk de foto's via de originele website.</small>
+        </div>`;
+
+    root.innerHTML = `
+      <div class="hero">
+        <div class="hero-header">
+          <div>
+            <h1>${house.name}</h1>
+            <div class="region">📍 ${house.regio || "Regio onbekend"}</div>
+          </div>
+          <a class="cta-btn" href="${house.link}" target="_blank" rel="noopener">Bekijk originele website ↗</a>
+        </div>
+
+        <div class="highlight-box">
+          ${house.highlights || house.extraatjes}
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Vanaf Leuven</div>
+            <div class="stat-value">${house.rijduur || "-"}</div>
+            <div class="stat-sub">${house.afstandKm ? house.afstandKm + " km rijden" : ""}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Slaapplaatsen</div>
+            <div class="stat-value">${house.kamers ? house.kamers + " kamers" : "-"}</div>
+            <div class="stat-sub">${house.bedden ? house.bedden + " bedden" : "Aantal bedden n.t.b."}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Totaalprijs (4 nachten)</div>
+            <div class="stat-value">${formatEuro(house.prijsTotaal)}</div>
+            <div class="stat-sub">${house.prijsPerEenheidNacht ? formatEuro(house.prijsPerEenheidNacht) + " / eenheid / nacht" : "Offerte aangevraagd"}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Extraatjes &amp; Aandachtspunten</h2>
+        <p><strong>Troeven:</strong> ${house.extraatjes || "-"}</p>
+        <p><strong>Praktisch / Opmerkingen:</strong> ${house.opmerkingen || "Geen bijzondere opmerkingen."}</p>
+      </div>
+
+      <div class="section">
+        <h2>Foto's &amp; Plattegrond</h2>
+        ${galleryHtml}
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
