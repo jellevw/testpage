@@ -262,7 +262,7 @@
                 ${a.link
                   ? `<a class="activity-name" href="${a.link}" target="_blank" rel="noopener">${a.naam} ↗</a>`
                   : `<span class="activity-name">${a.naam}</span>`}
-                <span class="activity-meta"> · ${a.min} min</span>
+                <span class="activity-meta"> · ${a.min ? a.min + " min rijden" : "op het terrein"}</span>
                 <div class="activity-desc">${a.wat}</div>
               </div>
             </li>`).join("")}

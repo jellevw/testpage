@@ -23,7 +23,15 @@ const HOUSES = [
     highlights: "Op slechts 1u10 rijden van Leuven biedt deze groepsaccommodatie 9 slaapkamers met elk een eigen badkamer, een gezellige bar en een overdekt terras. Het subtropische zwemparadijs van Landal Het Vennenbos ligt op 800 meter wandelen.",
     opmerkingen: "All-in prijs (incl. bedlinnen, handdoeken, energie & verplichte eindschoonmaak). Indeling: 5x 2-persoonskamer op de begane grond en 1x 4p, 2x 5p en 1x 6p op de 1e verdieping. Geen kinderbedjes aanwezig (wel 2 kinderstoelen).",
     link: "https://www.degaffel.nl/t-gaffeltje/",
-    images: ["01.jpg", "02.jpg", "03.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg"],
+    omgeving: [
+      {"naam": "Subtropisch Zwemparadijs Het Vennenbos", "type": "binnen", "min": 2, "wat": "Golfslagbad, wildwaterbaan, glijbanen en waterspeelplaats; dagtickets ook voor niet-gasten.", "link": "https://www.landal.nl/parken/het-vennenbos/dagrecreatie"},
+      {"naam": "KidsPlaza Bladel", "type": "binnen", "min": 10, "wat": "Grote binnen- en buitenspeeltuin (1–12 jaar) met aparte peuterzone.", "link": "https://kids-plaza.nl/binnenspeeltuin/bladel/"},
+      {"naam": "SterrenStrand TerSpegelt, Eersel", "type": "binnen", "min": 15, "wat": "Overdekt water- en zandspeelparadijs voor 0–11 jaar; dagtickets.", "link": "https://www.terspegelt.nl/activiteiten/sterrenstrand"},
+      {"naam": "Kabouterpad TerSpegelt, Eersel", "type": "buiten", "min": 15, "wat": "Kabouterwandeling met muts en opdrachtjes, buggyvriendelijk.", "link": "https://www.terspegelt.nl/activiteiten/kabouterpad"},
+      {"naam": "Kinderboerderij De Hazewinkel, Veldhoven", "type": "buiten", "min": 20, "wat": "Gratis kinderboerderij met speelterrein, ideaal voor peuters.", "link": "https://www.veldhoven.nl/kinderboerderij-de-hazewinkel"},
+      {"naam": "Winter Village Eersel", "type": "winter", "min": 12, "wat": "Overdekte ijsbaan met echt ijs en winterse sfeer (2026/27: 11 dec – 3 jan; of hij terugkomt is nog niet bevestigd).", "link": "https://wintervillageeersel.nl/"}
+    ]
   },
   {
     id: "fries-en-fruitig",
@@ -43,7 +51,15 @@ const HOUSES = [
     highlights: "Sfeervolle Friese boerderij direct aan het water met eigen haven, grote feestzaal met bar en geluidsinstallatie, lounge en een ruim terras op het zuiden. Inclusief zelfstandig 4-persoonsappartement (Appel) en eigen wastafel op elke kamer.",
     opmerkingen: "Optie geldig t/m zaterdag 5 dec 2026. All-in offerte (€4.500 incl. eindschoonmaak en toeristenbelasting). Zelf hoeslaken, kussensloop en dekbed/slaapzak meenemen (of linnenpakket à €17,50 p.p.). 2 babybedjes (€10/stuk) en 2 kinderstoelen beschikbaar. Geen bierglazen aanwezig.",
     link: "https://www.friesenfruitig.com/groepsaccommodaties/nijhuizum",
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "plattegrond-1-begane-grond.jpg", "plattegrond-2-eerste-verdieping.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "plattegrond-1-begane-grond.jpg", "plattegrond-2-eerste-verdieping.jpg"],
+    omgeving: [
+      {"naam": "Ballorig Sneek", "type": "binnen", "min": 20, "wat": "Overdekte speeltuin met aparte peuterhoek en babyruimte.", "link": "https://www.ballorig.nl/sneek"},
+      {"naam": "Swimfun Joure", "type": "binnen", "min": 30, "wat": "Subtropisch zwembad met golfslagbad en warm peuterbad met glijbaantje.", "link": "https://www.swimfun.nl"},
+      {"naam": "Speelbos Joure", "type": "binnen", "min": 30, "wat": "Binnenspeelbos (1–12 jaar) met apart peutereiland voor onder 3 jaar.", "link": "https://www.speelbosjoure.nl"},
+      {"naam": "Kabouterpad Elfbergen, Oudemirdum", "type": "buiten", "min": 30, "wat": "Kabouterwandeling in het bos (3–6 jaar); boekje bij Mar & Klif (dicht op 31/12 en 1/1).", "link": "https://nationaallandschap.frl/bezoekerscentrum/"},
+      {"naam": "Rijsterbos, Gaasterland", "type": "buiten", "min": 25, "wat": "Heuvelig wandelbos tot het klif aan het IJsselmeer, met paviljoen.", "link": "https://www.friesland.nl/en/locations/2421180201/rijsterbos-rijs"},
+      {"naam": "Salto's Wintercircus, Leeuwarden", "type": "winter", "min": 40, "wat": "Familiecircus in een verwarmde tent tijdens de kerstvakantie, al 15+ jaar (iets verder dan 30 min).", "link": "https://www.circussalto.nl"}
+    ]
   },
   {
     id: "rocher-de-sy",
@@ -63,7 +79,15 @@ const HOUSES = [
     highlights: "Groot groepsverblijf in het hart van de Ardennen op anderhalf uur rijden van Leuven, met maar liefst 14 kamers en een eigen après-ski kelder voor de avonduren.",
     opmerkingen: "Zeer scherpe prijs per nacht en veel slaapkamers.",
     link: "https://www.fun-adventure.be/groepsverblijf-rochers-de-sy",
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg"],
+    omgeving: [
+      {"naam": "Domaine de Palogne, Vieuxville", "type": "buiten", "min": 10, "wat": "Gratis wandelingen langs de Ourthe en de kasteelruïne van Logne.", "link": "https://palogne.be/"},
+      {"naam": "Monde Sauvage Safari Parc", "type": "buiten", "min": 30, "wat": "Safaripark (deels met de auto) en wandelzone; in de kerstvakantie open t/m 3 jan.", "link": "https://www.mondesauvage.be/"},
+      {"naam": "Grottes de Remouchamps", "type": "binnen", "min": 30, "wat": "Grot met lange ondergrondse boottocht; elke dag open 19/12–3/1.", "link": "https://www.lesgrottes.be/"},
+      {"naam": "Grottes de Hotton", "type": "binnen", "min": 30, "wat": "Druipsteengrot, rondleiding van 60 min; veel trappen, dus draagzak i.p.v. buggy. Dicht op 1/1.", "link": "https://www.grottesdehotton.be/"},
+      {"naam": "Winter Valley Durbuy", "type": "winter", "min": 20, "wat": "Kerstwandeling in het donker met rendieren en de Kerstman; vanaf 17u. Tubing pas vanaf 110 cm.", "link": "https://winter.adventure-valley.be/"},
+      {"naam": "Kerstmarkt Durbuy", "type": "winter", "min": 20, "wat": "Kerstmarkt in het verlichte stadje, loopt tot begin januari.", "link": "https://www.sanglier-durbuy.be/"}
+    ]
   },
   {
     id: "gites-de-la-semois",
@@ -83,7 +107,15 @@ const HOUSES = [
     highlights: "Karaktervolle groepsgîte in de Semois-vallei met 11 slaapkamers en 35 bedden, ideaal voor wandelingen in de Ardennen.",
     opmerkingen: "",
     link: "https://www.gitesemois.com/le-g%C3%AEte",
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"],
+    omgeving: [
+      {"naam": "Récréalle", "type": "binnen", "min": 2, "wat": "In het dorp: bowling, springkasteel, speeltuin en 's winters een schaatsbaan. Status onzeker: even bellen.", "link": "https://www.recrealle.com"},
+      {"naam": "Parc animalier de Rochehaut", "type": "buiten", "min": 15, "wat": "Wildpark met boerderijdieren en wild, rondrit met (overdekt) treintje; onder 5 jaar gratis.", "link": "https://www.rochehaut-attractions.be/en/wildlife-park"},
+      {"naam": "Agri-Musée Rochehaut", "type": "binnen", "min": 15, "wat": "Landbouwmuseum met taferelen en verkleedkleren voor kinderen.", "link": "https://www.rochehaut-attractions.be/en/agricultural-museum"},
+      {"naam": "Parc animalier de Bouillon", "type": "buiten", "min": 30, "wat": "Bosdierenpark met beren, wolven en lynxen, wandeling van ±2 km en speeltuin. Open 31/12, dicht 1/1.", "link": "https://www.parcanimalierdebouillon.be/fr"},
+      {"naam": "Château fort de Bouillon", "type": "binnen", "min": 30, "wat": "Middeleeuwse burcht met onderaardse gangen; onder 4 jaar gratis.", "link": "https://www.chateaudebouillon.com/"},
+      {"naam": "Fakkeltocht Château de Bouillon", "type": "winter", "min": 30, "wat": "Avondtocht van een uur met fakkels door de burcht in de kerstvakantie; inschrijven.", "link": "https://www.chateaudebouillon.com/visite-nocturne"}
+    ]
   },
   {
     id: "peelvenhoeve",
@@ -103,7 +135,14 @@ const HOUSES = [
     highlights: "Ruime groepsaccommodatie in Noord-Brabant op 1u35 van Leuven, met 13 slaapkamers die allemaal op de begane grond liggen en een landelijke ligging. Aankomst wo 29/12 om 17u en vertrek pas zo 2/1 om 17u.",
     opmerkingen: "Prijsopbouw: huur € 3.800 (vaste prijs t/m 29 personen; elke persoon extra t/m 40 pers. + € 125) + schoonmaak € 320 + energie € 125/nacht (4 x = € 500) + toeristenbelasting ca. € 261 (€ 2,25 p.p.p.n. x 29 pers. x 4 nachten; tarief 2026, het tarief voor 2027 wordt eind dit jaar beslist). Borg € 300 (binnen 2 weken terug). Bedlinnen optioneel € 12 p.p.; geen handdoekenverhuur. Indeling: 29 bedden gelijkvloers, 10 kamers x 2 bedden en 3 kamers x 3 bedden. We zijn met precies 29. 2 kinderstoelen en 1 campingbedje aanwezig (voor 3 baby's: 2 bedjes zelf meebrengen). Annulering volgens Recron-voorwaarden, artikel 6.",
     link: "https://www.peelvenhoeve.nl/groepsaccommodatie-brabant/peelzicht/",
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"],
+    omgeving: [
+      {"naam": "Laco Sportcentrum Deurne", "type": "binnen", "min": 10, "wat": "Binnenbad met peuterbassin en recreatiebad.", "link": "https://www.laco.eu/locatie/deurne/"},
+      {"naam": "FunZone Helmond", "type": "binnen", "min": 20, "wat": "Binnenspeeltuin met themazones en peuterplein; onder 1 jaar gratis.", "link": "https://www.funzone.nl/locaties/helmond/"},
+      {"naam": "Eindhoven Zoo, Nuenen", "type": "buiten", "min": 20, "wat": "Familiedierentuin met veel speeltuinen, elke dag open.", "link": "https://www.eindhovenzoo.nl/"},
+      {"naam": "Kabouterpad De Groote Peel, Ospel", "type": "buiten", "min": 15, "wat": "Kabouterpad (3–6 jaar) vanaf Buitencentrum De Pelen; check of het eind 2027 nog bestaat.", "link": "https://www.staatsbosbeheer.nl/uit-in-de-natuur/ontdek-en-speurtochten-in-de-groote-peel"},
+      {"naam": "Toverland Winter Feelings, Sevenum", "type": "winter", "min": 20, "wat": "Winterse editie van het pretpark, met peuterspeeltuin en binnenspeelkasteel; jaarlijks.", "link": "https://www.toverland.com/attractiepark/activiteiten/winterfeelings"}
+    ]
   },
   {
     id: "de-rozenhof",
@@ -123,7 +162,14 @@ const HOUSES = [
     highlights: "Monumentale boerderij direct aan rivier de Linge met een enorme tuin van 3.000 m², meerdere terrassen, open haard en 12 kamers met eigen sanitair.",
     opmerkingen: "Prijsopbouw: €4.500 + €345 + energiekosten achteraf. Officiële capaciteit is 25 personen (even checken ivm 3 baby's).",
     link: "https://inderozenhof.com/",
-    images: ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg", "6.jpeg", "7.jpeg"]
+    images: ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg", "6.jpeg", "7.jpeg"],
+    omgeving: [
+      {"naam": "Monkey Town Leerdam", "type": "binnen", "min": 10, "wat": "Overdekt speelparadijs (1–12 jaar) met peuterzone.", "link": "https://monkeytown.eu/nl/leerdam/home"},
+      {"naam": "Caribabad Gorinchem", "type": "binnen", "min": 15, "wat": "Subtropisch zwemparadijs met recreatiebad en glijbanen.", "link": "https://caribabad.nl/"},
+      {"naam": "Natuurcentrum Gorinchem", "type": "buiten", "min": 15, "wat": "Gratis kinderboerderij met natuurspeeltuin en lunchroom (di–zo).", "link": "https://www.natuurcentrumgorinchem.nl/"},
+      {"naam": "GeoFort, Herwijnen", "type": "buiten", "min": 10, "wat": "Fort op een eiland met doolhof, tunnels en speurtochten; vooral leuk vanaf ±4 jaar.", "link": "https://www.geofort.nl/"},
+      {"naam": "Winter Station Spoorwegmuseum, Utrecht", "type": "winter", "min": 35, "wat": "Schaatsen tussen de treinen en draaimolen; jaarlijks, ook open op 31/12 en 1/1. Tijdslot reserveren.", "link": "https://www.spoorwegmuseum.nl/ontdek/nu-in-het-museum/winter-station/"}
+    ]
   },
   {
     id: "de-specht",
@@ -143,7 +189,14 @@ const HOUSES = [
     highlights: "Vrijstaand groepsverblijf voor 28 personen direct aan Nationaal Park Drents-Friese Wold (3 slaapkamers beneden, 7 boven), met ruime eigen parkeergelegenheid.",
     opmerkingen: "Totaalprijs €5.909,25 is incl. lakenpakket (€317,25), schoonmaak (€275) en toeristenbelasting (€117). Geen sauna/zwembad. Handdoeken (€6,90/set), keukendoeken (€5,90/set) en babylakenset (€11,75) optioneel.",
     link: "https://www.boscampingappelscha.nl/plattegrond-de-specht",
-    images: ["01.jpg", "02.jpg"]
+    images: ["01.jpg", "02.jpg"],
+    omgeving: [
+      {"naam": "Kabouterpad Drents-Friese Wold", "type": "buiten", "min": 5, "wat": "Kabouterwandeling (~1,5 km, 3–6 jaar) met puntmuts, start bij het Buitencentrum.", "link": "https://www.staatsbosbeheer.nl/uit-in-de-natuur/locaties/buitencentrum-drents-friese-wold"},
+      {"naam": "Speeltuin Bospaviljoen (op de camping)", "type": "buiten", "min": 0, "wat": "Grote buitenspeeltuin met airtrampoline, plus restaurant op de camping zelf.", "link": "https://www.boscampingappelscha.nl"},
+      {"naam": "Molenduinbad Norg", "type": "binnen", "min": 25, "wat": "Subtropisch zwembad met ondiep peuterbad en lange glijbaan.", "link": "https://www.molenduinbad.nl"},
+      {"naam": "Ballorig Heerenveen", "type": "binnen", "min": 30, "wat": "Overdekte speeltuin (0–12 jaar) met aparte peuter- en babyruimte.", "link": "https://www.ballorig.nl/heerenveen"},
+      {"naam": "Thialf Heerenveen", "type": "winter", "min": 30, "wat": "Publieksschaatsen, met een aparte baan voor de allerkleinsten; helm en handschoenen verplicht.", "link": "https://thialf.nl/kom-schaatsen"}
+    ]
   },
   {
     id: "het-voorhuys",
@@ -163,7 +216,15 @@ const HOUSES = [
     highlights: "Prachtige accommodatie op slechts 1u10 van Leuven met een ruime zaal, eigen bar, professionele keuken, overdekt terras en 14 slaapkamers met elk een eigen badkamer.",
     opmerkingen: "Offerte aangevraagd bij Mayke. 4 kamers op de begane grond (aangepast voor mindervaliden). 35 parkeerplaatsen gedeeld met 2 naastgelegen accommodaties. Schuin tegenover subtropisch zwemparadijs Het Vennenbos.",
     link: "https://www.hotel-landduin.nl",
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "plattegrond-1-begane-grond.jpg", "plattegrond-2-eerste-verdieping.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "plattegrond-1-begane-grond.jpg", "plattegrond-2-eerste-verdieping.jpg"],
+    omgeving: [
+      {"naam": "Subtropisch Zwemparadijs Het Vennenbos", "type": "binnen", "min": 1, "wat": "Direct naast de deur: golfslagbad, wildwaterbaan, glijbanen en waterspeelplaats; dagtickets voor niet-gasten.", "link": "https://www.landal.nl/parken/het-vennenbos/dagrecreatie"},
+      {"naam": "KidsPlaza Bladel", "type": "binnen", "min": 10, "wat": "Grote binnen- en buitenspeeltuin (1–12 jaar) met aparte peuterzone.", "link": "https://kids-plaza.nl/binnenspeeltuin/bladel/"},
+      {"naam": "SterrenStrand TerSpegelt, Eersel", "type": "binnen", "min": 15, "wat": "Overdekt water- en zandspeelparadijs voor 0–11 jaar; dagtickets.", "link": "https://www.terspegelt.nl/activiteiten/sterrenstrand"},
+      {"naam": "Kabouterpad TerSpegelt, Eersel", "type": "buiten", "min": 15, "wat": "Kabouterwandeling met muts en opdrachtjes, buggyvriendelijk.", "link": "https://www.terspegelt.nl/activiteiten/kabouterpad"},
+      {"naam": "Kinderboerderij De Hazewinkel, Veldhoven", "type": "buiten", "min": 20, "wat": "Gratis kinderboerderij met speelterrein, ideaal voor peuters.", "link": "https://www.veldhoven.nl/kinderboerderij-de-hazewinkel"},
+      {"naam": "Winter Village Eersel", "type": "winter", "min": 12, "wat": "Overdekte ijsbaan met echt ijs en winterse sfeer (2026/27: 11 dec – 3 jan; of hij terugkomt is nog niet bevestigd).", "link": "https://wintervillageeersel.nl/"}
+    ]
   },
   {
     id: "oudenhof",
@@ -183,7 +244,15 @@ const HOUSES = [
     highlights: "Moderne groepsaccommodatie voor 30 personen in het glooiende Voerstreek-landschap, met 11 slaapkamers die elk een eigen douche, toilet en wastafel hebben. Grote leefruimte met lange eettafels en panoramaramen, een speelkamer op zolder en buiten een speelweide met klimtoestel, schommels, glijbaan, zandbak en voetbalveld.",
     opmerkingen: "Bevestigde prijs voor onze data (wo 29 dec t/m zo 2 jan): € 4.595 huur + verblijfstoeslag € 2,95 p.p.p.d. (29 pers. x 4 nachten = € 342,20). Waarborg € 400. Indeling: BG 1x 2p (rolstoeltoegankelijk) + 1x 3p; 1e verdieping 3x 2p, 3x 3p, 1x 4p; 2e verdieping 2x 3p + speelkamer. Alle bedden zijn eenpersoons boxsprings (0,80 x 2,00). Max. 30 pers. en we zijn met 29. Kinderstoel en campingbedje gratis op aanvraag (aantal navragen voor 3 baby's). Zelf bedlinnen, handdoeken, keukendoeken, wc-papier en vaatwastabletten meebrengen, of huren: bedlinnen € 13, bedlinnen + 2 handdoeken € 16, keukenpakket € 7.",
     link: "https://www.ulvend.eu",
-    images: ["01.jpeg", "02.jpeg", "03.jpeg", "04.jpeg", "05.jpeg", "06.jpeg", "07.jpeg", "08.jpeg", "09.jpeg", "10.jpeg", "11.jpeg", "12.jpeg", "13.jpeg", "plattegrond-1-begane-grond.png", "plattegrond-2-eerste-verdieping.png", "plattegrond-3-tweede-verdieping.png"]
+    images: ["01.jpeg", "02.jpeg", "03.jpeg", "04.jpeg", "05.jpeg", "06.jpeg", "07.jpeg", "08.jpeg", "09.jpeg", "10.jpeg", "11.jpeg", "12.jpeg", "13.jpeg", "plattegrond-1-begane-grond.png", "plattegrond-2-eerste-verdieping.png", "plattegrond-3-tweede-verdieping.png"],
+    omgeving: [
+      {"naam": "Speelbossen Voerstreek", "type": "buiten", "min": 10, "wat": "Vier gratis speelbossen met hutten bouwen en klimparcours, altijd toegankelijk.", "link": "https://www.visitlimburg.be/nl/wat-te-doen/speelbossen-voerstreek"},
+      {"naam": "Aachener Tierpark (Euregiozoo), Aken", "type": "buiten", "min": 25, "wat": "Dierenpark met kinderboerderij, 365 dagen per jaar open.", "link": "https://www.euregiozoo.de"},
+      {"naam": "Mosaqua Gulpen", "type": "binnen", "min": 15, "wat": "Subtropisch zwembad met peuterbad en kinderglijbanen.", "link": "https://www.optisport.nl/mosaqua-en"},
+      {"naam": "Ballorig Maastricht (Eijsden)", "type": "binnen", "min": 25, "wat": "Overdekte speeltuin met aparte peuterhoek; in vakanties 10–18 u.", "link": "https://www.ballorig.nl/maastricht"},
+      {"naam": "Kinderspeelboerderij 't Bukske, Valkenburg", "type": "binnen", "min": 30, "wat": "Speelboerderij met dieren en grote indoor speeltuin.", "link": "https://hetbukske.nl/"},
+      {"naam": "Kerststad Valkenburg", "type": "winter", "min": 30, "wat": "Kerstmarkten in de grotten en verlichte straten; grotmarkten mogelijk al dicht vanaf 30/12.", "link": "https://www.kerststadvalkenburg.nl"}
+    ]
   },
   {
     id: "gouvy",
