@@ -63,7 +63,7 @@ const HOUSES = [
     highlights: "Groot groepsverblijf in het hart van de Ardennen op anderhalf uur rijden van Leuven, met maar liefst 14 kamers en een eigen après-ski kelder voor de avonduren.",
     opmerkingen: "Zeer scherpe prijs per nacht en veel slaapkamers.",
     link: "https://www.fun-adventure.be/groepsverblijf-rochers-de-sy",
-    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"]
+    images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg"]
   },
   {
     id: "gites-de-la-semois",

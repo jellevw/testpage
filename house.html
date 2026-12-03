@@ -169,6 +169,24 @@
       font-size: 0.92rem;
     }
 
+    .activity-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px 0; }
+    .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .activity-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fafbfc;
+    }
+    .activity-tag {
+      flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; margin-top: 2px;
+      background: var(--accent-light); color: var(--accent);
+    }
+    .activity-tag.binnen { background: #e0e7ff; color: #3730a3; }
+    .activity-tag.winter { background: #e0f2fe; color: #075985; }
+    .activity-name { font-weight: 600; color: var(--text); text-decoration: none; }
+    a.activity-name:hover { text-decoration: underline; color: var(--accent); }
+    .activity-meta { color: var(--muted); font-size: 0.85rem; }
+    .activity-desc { font-size: 0.92rem; }
+
     .lightbox {
       display: none;
       position: fixed;
@@ -231,6 +249,26 @@
           <small>Voeg afbeeldingen toe aan <code>images/${house.folder}/</code> en zet de bestandsnamen in <code>data.js</code>, of bekijk de foto's via de originele website.</small>
         </div>`;
 
+    const activities = house.omgeving || [];
+    const activitiesHtml = activities.length === 0 ? "" : `
+      <div class="section">
+        <h2>Omgeving &amp; activiteiten</h2>
+        <p class="activity-note">Voor kinderen tot 7 jaar, binnen ca. 30 min rijden. Check de openingsuren rond Nieuwjaar.</p>
+        <ul class="activity-list">
+          ${activities.map(a => `
+            <li>
+              <span class="activity-tag ${a.type}">${a.type}</span>
+              <div>
+                ${a.link
+                  ? `<a class="activity-name" href="${a.link}" target="_blank" rel="noopener">${a.naam} ↗</a>`
+                  : `<span class="activity-name">${a.naam}</span>`}
+                <span class="activity-meta"> · ${a.min} min</span>
+                <div class="activity-desc">${a.wat}</div>
+              </div>
+            </li>`).join("")}
+        </ul>
+      </div>`;
+
     root.innerHTML = `
       <div class="hero">
         <div class="hero-header">
@@ -269,6 +307,8 @@
         <p><strong>Troeven:</strong> ${house.extraatjes || "-"}</p>
         <p><strong>Praktisch / Opmerkingen:</strong> ${house.opmerkingen || "Geen bijzondere opmerkingen."}</p>
       </div>
+
+      ${activitiesHtml}
 
       <div class="section">
         <h2>Foto's &amp; Plattegrond</h2>
