@@ -123,7 +123,7 @@ const HOUSES = [
     highlights: "Monumentale boerderij direct aan rivier de Linge met een enorme tuin van 3.000 m², meerdere terrassen, open haard en 12 kamers met eigen sanitair.",
     opmerkingen: "Prijsopbouw: €4.500 + €345 + energiekosten achteraf. Officiële capaciteit is 25 personen (even checken ivm 3 baby's).",
     link: "https://inderozenhof.com/",
-    images: []
+    images: ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg", "6.jpeg", "7.jpeg"]
   },
   {
     id: "de-specht",
@@ -164,6 +164,26 @@ const HOUSES = [
     opmerkingen: "Offerte aangevraagd bij Mayke. 4 kamers op de begane grond (aangepast voor mindervaliden). 35 parkeerplaatsen gedeeld met 2 naastgelegen accommodaties. Schuin tegenover subtropisch zwemparadijs Het Vennenbos.",
     link: "https://www.hotel-landduin.nl",
     images: []
+  },
+  {
+    id: "oudenhof",
+    folder: "oudenhof",
+    name: "Oudenhof",
+    regio: "België - Voerstreek (Teuven)",
+    afstandKm: 105,
+    rijduur: "1u15",
+    rijduurMin: 75,
+    kamers: 11,
+    bedden: 30,
+    prijsTotaal: 4937.20,
+    prijsPerEenheidNacht: 60.21,
+    status: "offerte",
+    badge: "Data af te stemmen",
+    extraatjes: "11x eigen badkamer, grote speelkamer, speeltuin met voetbalveld, rolstoeltoegankelijke kamer, restaurant 'Moeder de Gans' op loopafstand",
+    highlights: "Moderne groepsaccommodatie voor 30 personen in het glooiende Voerstreek-landschap, met 11 slaapkamers die elk een eigen douche, toilet en wastafel hebben. Grote leefruimte met lange eettafels en panoramaramen, een speelkamer op zolder en buiten een speelweide met klimtoestel, schommels, glijbaan, zandbak en voetbalveld.",
+    opmerkingen: "Prijs volgens brochure 2027: pakket 'Oud & Nieuw weekend' (do 30 dec t/m ma 3 jan) € 4.595 + verblijfstoeslag € 2,95 p.p.p.d. (29 pers. x 4 nachten = € 342,20). Dat pakket valt een dag later dan onze data (wo 29 dec t/m zo 2 jan): navragen of het kan schuiven. Week Oud & Nieuw (ma 27 dec t/m ma 3 jan) kost € 4.995. Waarborg € 400. Indeling: BG 1x 2p (rolstoeltoegankelijk) + 1x 3p; 1e verdieping 3x 2p, 3x 3p, 1x 4p; 2e verdieping 2x 3p + speelkamer. Alle bedden zijn eenpersoons boxsprings (0,80 x 2,00). Max. 30 pers. en we zijn met 29. Kinderstoel en campingbedje gratis op aanvraag (aantal navragen voor 3 baby's). Zelf bedlinnen, handdoeken, keukendoeken, wc-papier en vaatwastabletten meebrengen, of huren: bedlinnen € 13, bedlinnen + 2 handdoeken € 16, keukenpakket € 7.",
+    link: "https://www.ulvend.eu",
+    images: ["01.jpeg", "02.jpeg", "03.jpeg", "04.jpeg", "05.jpeg", "06.jpeg", "07.jpeg", "08.jpeg", "09.jpeg", "10.jpeg", "11.jpeg", "12.jpeg", "13.jpeg", "plattegrond-1-begane-grond.png", "plattegrond-2-eerste-verdieping.png", "plattegrond-3-tweede-verdieping.png"]
   },
   {
     id: "gouvy",
